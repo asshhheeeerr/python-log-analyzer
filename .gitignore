@@ -1,9 +1,11 @@
+
 # Python cache files
 __pycache__/
 *.py[cod]
 
 # Virtual environments
 venv/
+.venv/
 .env/
 
 # Sensitive real Linux logs
@@ -13,7 +15,10 @@ auth.log
 
 # Generated reports
 analysis_report.txt
+reports/
 
 # macOS files
 .DS_Store
+
+# Keep sanitized sample log
 !sample_logs/sample.log
