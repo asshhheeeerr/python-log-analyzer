@@ -1,21 +1,50 @@
-
+import unittest
 from suspicious_sudo import detect_suspicious_sudo
 
 
-sample_logs = [
-    "2026-12-29T10:00:00+00:00 server sudo: aashish : COMMAND=/usr/sbin/ufw disable",
-    "2026-12-29T10:01:00+00:00 server sudo: aashish : COMMAND=/usr/sbin/useradd testuser",
-    "2026-12-29T10:02:00+00:00 server sudo: aashish : COMMAND=/usr/bin/systemctl stop ssh",
-    "2026-12-29T10:03:00+00:00 server sudo: aashish : COMMAND=/usr/bin/apt update",
-]
+class TestSuspiciousSudo(unittest.TestCase):
 
-alerts = detect_suspicious_sudo(sample_logs)
+    def setUp(self):
+        self.sample_logs = [
+            "2026-12-29T10:00:00+00:00 server sudo: aashish : COMMAND=/usr/sbin/ufw disable",
+            "2026-12-29T10:01:00+00:00 server sudo: aashish : COMMAND=/usr/sbin/useradd testuser",
+            "2026-12-29T10:02:00+00:00 server sudo: aashish : COMMAND=/usr/bin/systemctl stop ssh",
+            "2026-12-29T10:03:00+00:00 server sudo: aashish : COMMAND=/usr/bin/apt update",
+        ]
 
-print("\n===== SUDO DETECTION TEST =====")
+    def test_detects_suspicious_commands(self):
+        alerts = detect_suspicious_sudo(self.sample_logs)
 
-for alert in alerts:
-    print("\nALERT:", alert["alert"])
-    print("Command:", alert["command"])
-    print("Severity:", alert["severity"])
+        self.assertEqual(len(alerts), 3)
 
-print("\nTotal suspicious commands detected:", len(alerts))
+    def test_detects_firewall_disable(self):
+        alerts = detect_suspicious_sudo(self.sample_logs)
+
+        commands = [alert["command"] for alert in alerts]
+
+        self.assertIn("ufw disable", commands)
+
+    def test_detects_user_creation(self):
+        alerts = detect_suspicious_sudo(self.sample_logs)
+
+        commands = [alert["command"] for alert in alerts]
+
+        self.assertIn("useradd", commands)
+
+    def test_detects_ssh_service_stop(self):
+        alerts = detect_suspicious_sudo(self.sample_logs)
+
+        commands = [alert["command"] for alert in alerts]
+
+        self.assertIn("systemctl stop ssh", commands)
+
+    def test_ignores_normal_apt_update(self):
+        alerts = detect_suspicious_sudo(self.sample_logs)
+
+        commands = [alert["command"] for alert in alerts]
+
+        self.assertNotIn("apt update", commands)
+
+
+if __name__ == "__main__":
+    unittest.main()
