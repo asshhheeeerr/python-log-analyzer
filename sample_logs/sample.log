@@ -1,0 +1,11 @@
+Dec 29 10:00:01 ubuntu sshd[1001]: Accepted password for aashish from 192.168.64.2 port 50001 ssh2
+Dec 29 10:01:12 ubuntu sshd[1002]: Failed password for invaliduser from 192.168.64.10 port 50002 ssh2
+Dec 29 10:02:15 ubuntu sshd[1003]: Failed password for aashish from 192.168.64.10 port 50003 ssh2
+Dec 29 10:02:30 ubuntu sshd[1004]: Failed password for aashish from 192.168.64.10 port 50004 ssh2
+Dec 29 10:02:45 ubuntu sshd[1005]: Failed password for aashish from 192.168.64.10 port 50005 ssh2
+Dec 29 10:03:00 ubuntu sshd[1006]: Failed password for aashish from 192.168.64.10 port 50006 ssh2
+Dec 29 10:03:15 ubuntu sshd[1007]: Failed password for aashish from 192.168.64.10 port 50007 ssh2
+Dec 29 10:04:30 ubuntu sudo: aashish : COMMAND=/usr/bin/apt update
+Dec 29 10:05:40 ubuntu sudo: aashish : COMMAND=/usr/sbin/ufw disable
+Dec 29 10:06:50 ubuntu sudo: aashish : COMMAND=/usr/bin/useradd testuser
+Dec 29 10:07:55 ubuntu sudo: aashish : COMMAND=/usr/bin/systemctl stop ssh

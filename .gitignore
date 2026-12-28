@@ -1,0 +1,19 @@
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.env/
+
+# Sensitive real Linux logs
+ubuntu_auth.log
+auth.log
+*.log
+
+# Generated reports
+analysis_report.txt
+
+# macOS files
+.DS_Store
+!sample_logs/sample.log
